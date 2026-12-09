@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocuChat — Grounded RAG Knowledge Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="badge">PURE-PYTHON VECTOR RAG + CITATIONS</div>
+        <h1>DocuChat Knowledge Assistant</h1>
+        <p class="subtitle">Upload study notes or PDFs and ask questions with verified page-level citations</p>
+      </header>
+
+      <div class="workspace">
+        <!-- Left Sidebar: Knowledge Base Manager -->
+        <aside class="card sidebar">
+          <h3>Knowledge Base</h3>
+          <form id="upload-form" class="upload-box">
+            <label for="doc-file">Add Document (.pdf, .txt, .md)</label>
+            <input type="file" id="doc-file" accept=".pdf,.txt,.md" required />
+            <button type="submit" id="upload-btn" class="primary-btn full-width">
+              Index Document
+            </button>
+          </form>
+
+          <div id="upload-status" class="status-msg hidden"></div>
+
+          <div class="doc-list-header">
+            <h4>Indexed Documents</h4>
+            <button type="button" id="refresh-docs-btn" class="chip">Refresh</button>
+          </div>
+          <p id="docs-empty" class="muted-text">No documents indexed yet.</p>
+          <ul id="docs-list" class="doc-list"></ul>
+        </aside>
+
+        <!-- Right Main Panel: Grounded Q&A -->
+        <main class="main-panel">
+          <form id="ask-form" class="card">
+            <label for="question-input">Ask Your Documents</label>
+            <textarea
+              id="question-input"
+              rows="3"
+              placeholder="Ask a question grounded in your uploaded files (or test an unrelated question to verify anti-hallucination)..."
+              required
+            ></textarea>
+            <div class="actions">
+              <div class="topk-control">
+                <label for="topk-select">Top Chunks:</label>
+                <select id="topk-select">
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+              <button type="submit" id="ask-btn" class="primary-btn">Ask with Citations</button>
+            </div>
+          </form>
+
+          <div id="error-box" class="error-box hidden"></div>
+
+          <section id="answer-panel" class="hidden">
+            <div class="card answer-card">
+              <div class="answer-header">
+                <h3>Synthesized Answer</h3>
+                <span id="grounding-badge" class="ground-pill">GROUNDED IN DOCS</span>
+              </div>
+              <p id="answer-text" class="answer-text"></p>
+
+              <div class="citations-box">
+                <h4>Verified Citations</h4>
+                <ul id="citations-list" class="citation-list"></ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Retrieved Source Excerpts (Cosine Similarity)</h3>
+              <div id="sources-container" class="sources-container"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
